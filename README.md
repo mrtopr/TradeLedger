@@ -119,28 +119,28 @@ The repository was renamed from `mrtopr/AutoLedger` to `mrtopr/TradeLedger` — 
 
 ```mermaid
 flowchart LR
-    subgraph Browser["Browser — Next.js 14 SPA (frontend/)"]
-        UI["Pages & Components<br/>Dashboard · POS · Ledger · Inventory · Settlement"]
-        STORE["Zustand stores<br/>auth, session, ui state"]
+    subgraph Browser["Browser — Next.js 14 SPA"]
+        UI["Pages & Components\nDashboard · POS · Ledger · Inventory · Settlement"]
+        STORE["Zustand stores\nauth, session, ui state"]
         UI --> STORE
     end
 
-    subgraph API["Backend — Hono/Express (backend/)"]
-        HONO["REST API /api/*<br/>Prisma ORM, Razorpay SDK"]
-        PX["/api/payments<br/>Razorpay webhooks"]
+    subgraph API["Backend — Express + Prisma"]
+        HONO["REST API /api/*\nPrisma ORM, Razorpay SDK"]
+        PX["/api/payments\nRazorpay webhooks"]
         HONO --> PX
     end
 
     subgraph Data["Data & Infra"]
-        PG["PostgreSQL (Neon)<br/>Prisma 6"]
-        RC["Redis<br/>BullMQ job queue"]
+        PG["PostgreSQL (Neon)\nPrisma 6"]
+        RC["Redis\nBullMQ job queue"]
     end
 
-    STORE -->|HTTP (JWT Bearer)| HONO
+    STORE -- "HTTP (JWT Bearer)" --> HONO
     HONO --> PG
     HONO --> RC
-    STORE -->|Background jobs| RC
-    RC -->|BullMQ| PG
+    STORE -- "Background jobs" --> RC
+    RC --> "BullMQ" --> PG
 ```
 
 **Request flow highlights:**
