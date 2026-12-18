@@ -19,7 +19,6 @@
 [![BullMQ](https://img.shields.io/badge/BullMQ-FF4785?logo=redis&logoColor=white)](package.json)
 [![Razorpay](https://img.shields.io/badge/Razorpay-2B3D73?logo=razorpay&logoColor=white)](package.json)
 [![FastAPI](https://img.shields.io/badge/FastAPI-0.110-009688?logo=fastapi&logoColor=white)](ml-service/main.py)
-[![AutoMix tests](https://img.shields.io/badge/AutoMix_tests-70%20passing-10B981?logo=vitest&logoColor=fff)](#testing)
 
 </div>
 
@@ -446,5 +445,5 @@ Suitable for Render, Railway, Fly.io or any container.
 - **Author & maintainer:** Sachin Kumar ([@mrtopr](https://github.com/mrtopr))
 - Built with [Next.js](https://nextjs.org/), [React](https://react.dev/), [Prisma](https://www.prisma.io/), [Tailwind CSS](https://tailwindcss.com/), [Razorpay](https://razorpay.com/), [Electron](https://www.electronjs.org/), [Redis](https://redis.io/), [BullMQ](https://bullmq.io/)
 - Original concept: dealership management system for automotive businesses
-- AutoMix interaction model inspired by Spotify's Mix feature (for background engine patterns)
+
 - Database via Neon (serverless Postgres); deployment via Vercel and Cloudflare Workers
